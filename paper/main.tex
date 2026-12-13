@@ -64,7 +64,7 @@ All rational interval certificates use pure \texttt{fractions.Fraction} arithmet
 
 \section{Introduction and Main Results}
 
-Reverse H\"older inequalities for log concave probability measures constitute a foundational pillar of convex geometry and high dimensional probability.
+Reverse H\"older inequalities for log concave probability measures are a classical topic in convex geometry and high dimensional probability.
 For any real valued random variable $X$ and any real $p \in (-1, \infty) \setminus \{0\}$, write $\|X\|_p := (\E|X|^p)^{1/p}$, with $\|X\|_0 := \exp(\E \log |X|)$.
 Whereas H\"older's inequality asserts $\|X\|_p \le \|X\|_q$ for $p \le q$, Berwald~\cite{Berwald1947} and Borell~\cite{Borell1973} proved that log concave random variables satisfy reverse moment comparisons $\|X\|_q \le C_{p,q} \|X\|_p$ with dimension independent constants; see also Milman and Pajor~\cite{MilmanPajor1989} and Gu\'edon, Nayar, and Tkocz~\cite{GNT2014}.
 When $X$ is symmetric or nonnegative, the sharp constant is classical and attained by the exponential distribution~\cite{BMP1963,MilmanPajor1989}; for further sharp moment comparison results on log concave random variables, see Eskenazis, Nayar, and Tkocz~\cite{ENT2018} and Murawski~\cite{Murawski2022}.
@@ -75,13 +75,13 @@ Define the optimal centered log concave reverse H\"older constant
 \begin{equation}\label{eq:def-Cpq}
 C_{p,q}^* := \sup\left\{ \frac{\|X\|_q}{\|X\|_p} : X \text{ is log concave and } \E X = 0 \right\}, \qquad 1 \le p < q < \infty.
 \end{equation}
-In his landmark study of centered convex bodies with heaviest marginal tails, Eitan~\cite{Eitan2021,Eitan2024} proved two fundamental reductions.
+In his study of centered convex bodies with heaviest marginal tails, Eitan~\cite{Eitan2021,Eitan2024} proved two reductions valid for all real exponents $1 < p < q < \infty$.
 First, for every centered convex body $K \subset \R^n$ and all real $1 < p < q < \infty$, the maximal marginal ratio $\max_{\theta \in S^{n-1}} \|\langle Y, \theta \rangle\|_q / \|\langle Y, \theta \rangle\|_p$ ($Y \sim \mathrm{Unif}(K)$) is maximized by the regular $n$ simplex $\Delta_n$.
-Second, passing to the dimension independent log concave limit, Eitan~\cite[Theorem~3.1]{Eitan2024} proved that for all real $1 < p < q < \infty$,
+Second, passing to the dimension independent log concave limit~\cite[Section~3, Theorem~12]{Eitan2021} (published in~\cite{Eitan2024}), Eitan proved that for all real $1 < p < q < \infty$ and every centered log concave random variable $X$,
 \begin{equation}\label{eq:eitan-reduction}
 C_{p,q}^* = \max_{0 \le s \le 1} \frac{\|Z_s\|_q}{\|Z_s\|_p}, \qquad Z_s := s(\cE - 1) - (1 - s)(\cE' - 1),
 \end{equation}
-with equality attained for a centered log concave $X$ if and only if $X \stackrel{d}{=} c Z_s$ for some $c > 0$ and a maximizing $s \in [0, 1]$.
+where the Chebyshev system crossing argument yields strict inequality $\|X\|_q / \|X\|_p < C_{p,q}^*$ unless $X \stackrel{d}{=} c Z_s$ for some $c > 0$ and a maximizing $s \in [0, 1]$.
 Using cumulant dominance, Eitan proved that when $p = 2$ and $q$ is any even integer, the unique extremizer is the one sided centered exponential $Z_1 = \cE - 1$ (up to sign and scaling), giving $C_{2,q}^* = (!q)^{1/q}$, where $!n := n! \sum_{k=0}^n (-1)^k/k! = \E[(\cE - 1)^n]$ is the subfactorial of $n$.
 By computer inspection of rational derivatives, Eitan also verified the same extremizer for all even integers $2 \le p < q < 100$, and posed the following conjecture~\cite[Conjecture]{Eitan2024}: for every pair of even integers $2 \le p < q$,
 \begin{equation}\label{eq:eitan-conj}
@@ -171,9 +171,9 @@ Let $1 \le p < q < \infty$.
 \begin{enumerate}
 \item As $u \to 0^+$, the log moment ratio admits the exact quadratic expansion
 \begin{equation}\label{eq:u0-exp}
-\log \frac{\|Y_u\|_q}{\|Y_u\|_p} = \log \frac{\Gamma(q+1)^{1/q}}{\Gamma(p+1)^{1/p}} + \frac{(q - p)(p q - 4)}{2 p q}\, u^2 + O\bigl(u^{p+2}\bigr).
+\log \frac{\|Y_u\|_q}{\|Y_u\|_p} = \log \frac{\Gamma(q+1)^{1/q}}{\Gamma(p+1)^{1/p}} + \frac{(q - p)(p q - 4)}{2 p q}\, u^2 + O\bigl(u^{\min(p+2,\, 4)}\bigr).
 \end{equation}
-In particular, the symmetric double exponential ($u = 0$) is a strict local maximizer of $u \mapsto \|Y_u\|_q / \|Y_u\|_p$ whenever $p q < 4$ and a strict local minimizer whenever $p q > 4$, with exact pitchfork bifurcation along the hyperbola $p q = 4$.
+In particular, the symmetric double exponential ($u = 0$) is a strict local maximizer of $u \mapsto \|Y_u\|_q / \|Y_u\|_p$ whenever $p q < 4$ and a strict local minimizer whenever $p q > 4$, exhibiting an exact quadratic stability reversal across the hyperbola $p q = 4$.
 \item As $\varepsilon = 1 - u \to 0^+$, the log moment ratio admits the exact quadratic expansion
 \begin{equation}\label{eq:u1-exp}
 \log \frac{\|Y_{1-\varepsilon}\|_q}{\|Y_{1-\varepsilon}\|_p} = \log \frac{\|\cE - 1\|_q}{\|\cE - 1\|_p} - \frac{\lambda(q) - \lambda(p)}{2}\,\varepsilon^2 + O(\varepsilon^3),
@@ -204,7 +204,7 @@ By deriving singularity free representations at both $u \to 0^+$ and $\varepsilo
 \section{Conditional Expectation Representation and Weight Monotonicity}
 
 We begin by recording the exact reduction to the family $\{Y_u : u \in [0, 1]\}$.
-For $1 < p < q < \infty$, Eitan~\cite[Theorem~3.1]{Eitan2024} proves that every centered log concave random variable $X$ satisfies $\|X\|_q / \|X\|_p \le \max_{0 \le s \le 1} \|Z_s\|_q / \|Z_s\|_p$, with equality if and only if $X \stackrel{d}{=} c Z_s$ for some $c > 0$ and a maximizing $s \in [0, 1]$.
+For any real exponents $1 < p < q < \infty$, Eitan~\cite[Section~3, Theorem~12]{Eitan2021} (see also~\cite{Eitan2024}) establishes via the five function Chebyshev system $\{1, x, |x|^p, |x|^r \sgn(x), |x|^q\}$ ($p < r < q$) that every centered log concave random variable $X$ satisfies $\|X\|_q / \|X\|_p \le \max_{0 \le s \le 1} \|Z_s\|_q / \|Z_s\|_p$, with strict inequality unless $X \stackrel{d}{=} c Z_s$ for some $c > 0$ and a maximizing $s \in [0, 1]$.
 For $p = 1 < q < \infty$, Melbourne, Roysdon, Tang, and Tkocz~\cite[Lemma~4 and Theorem~2]{MRTT2025} establish the exact same reduction and determine $C_{1,q}^* = \max\{\Gamma(q+1)^{1/q}, \frac{e}{2}\|\cE - 1\|_q\}$ with unique equality at $s = 1/2$ ($1 < q < p_0$), $s \in \{0, 1\}$ ($q > p_0$), and both at $q = p_0$.
 Since $Z_{1-s} \stackrel{d}{=} -Z_s$ and $Y_u = 2 Z_{(1+u)/2}$, the optimization problem~\eqref{eq:def-Cpq} for every $1 \le p < q < \infty$ is completely equivalent to maximizing $\|Y_u\|_q / \|Y_u\|_p$ over $u \in [0, 1]$, with equality for $X$ if and only if $X \stackrel{d}{=} \pm c Y_u$ for a maximizing $u \in [0, 1]$ and $c > 0$.
 
@@ -237,11 +237,13 @@ In particular, $\overline{W}_u$ is continuous on $(0, \infty)$, satisfies $\over
 \end{proposition}
 
 \begin{proof}
-Because $Y_u = (1+u)\cE - (1-u)\cE' - 2u$, differentiating inside the expectation (justified by dominated convergence since $f_u$ has exponential tails and $|Y_u|^{p-1}$ is integrable for $p > 0$, and by direct differentiation of the explicit integral representation~\eqref{eq:M-pieces} below for all $p > -1$) yields
+Because $Y_u = (1+u)\cE - (1-u)\cE' - 2u$, differentiating inside the expectation for $p > 0$ (justified by dominated convergence since $f_u$ has exponential tails and $|Y_u|^{p-1}$ is integrable) yields
 \[
 \frac{1}{p}\frac{\partial}{\partial u} \E|Y_u|^p = \E\Bigl[|Y_u|^{p-1}\sgn(Y_u)\, (\cE + \cE' - 2)\Bigr] = \E\Bigl[|Y_u|^p \, W_u(Y_u)\Bigr],
 \]
 where $W_u(x) := \frac{\sgn(x)}{|x|}\,\E[\cE + \cE' - 2 \mid Y_u = x]$.
+Once~\eqref{eq:Wbar-explicit} is established for $p > 0$, note that $\overline{W}_u$ is continuous and bounded on $(0, \infty)$ with $\overline{W}_u(0^+) = 2/(1+u)^2$, while $M(u, p)$ and $\partial_u M(u, p) = \int_0^\infty r^p \partial_u \rho_u(r)\,\dd r$ are holomorphic on the half plane $\operatorname{Re}(p) > -1$ (since $\rho_u$ and $\partial_u \rho_u$ are bounded near $0$ and decay exponentially at $\infty$).
+Hence both sides of $\frac{1}{p}\partial_u M(u, p) = \int_0^\infty r^p \rho_u(r)\overline{W}_u(r)\,\dd r$ extend holomorphically to $\operatorname{Re}(p) > -1$ (with a removable singularity at $p = 0$ since $\partial_u M(u, 0) = \partial_u 1 = 0$), proving~\eqref{eq:Psi-Wbar} for all real $p > -1$ ($p \neq 0$).
 To compute the conditional expectation, suppose first $x \ge -2u$.
 Writing $\cE = \frac{x + 2u}{1+u} + \frac{1-u}{1+u}\cE'$, the joint density of $(Y_u, \cE')$ on $\{y \ge -2u, \, t \ge 0\}$ is proportional to $\exp(-\frac{y+2u}{1+u}) \exp(-\frac{2}{1+u} t)$, so conditionally on $Y_u = x \ge -2u$ we have $\cE' \sim \mathrm{Exp}(\frac{2}{1+u})$ with mean $\frac{1+u}{2}$.
 Hence
@@ -282,26 +284,26 @@ In particular, $\overline{W}_u(r) > 0$ for all $r \neq 2$, and for every $c \in 
 \begin{proof}
 On $(0, 2u]$, $x \mapsto \frac{\tanh x}{x}$ has derivative $\frac{2x - \sinh(2x)}{2x^2 \cosh^2 x} < 0$ for all $x > 0$, so $\overline{W}_u(r)$ is strictly decreasing on $(0, 2u]$.
 On $(2u, \infty)$, since $\eta = \frac{u(r-2)}{1-u^2}$ is strictly increasing in $r$ and maps $(2u, 2)$ onto $(-\frac{2u}{1+u}, 0)$ and $(2, \infty)$ onto $(0, \infty)$, it suffices to sign the numerator of $\frac{\partial \overline{W}_u}{\partial \eta}$.
-Writing $N(\eta, u) = u(\tanh\eta - \eta) + \eta \tanh\eta$ and $D(\eta, u) = 2u + (1 - u^2)\eta = u r > 0$, and setting $T := \tanh\eta$ and $S := \operatorname{sech}^2\eta = 1 - T^2 > 0$, we compute $N_\eta = \eta S + T - u T^2$ and $D_\eta = 1 - u^2$.
+Writing $\mathcal{N}(\eta, u) = u(\tanh\eta - \eta) + \eta \tanh\eta$ and $\Delta(\eta, u) = 2u + (1 - u^2)\eta = u r > 0$, and setting $T := \tanh\eta$ and $S := \operatorname{sech}^2\eta = 1 - T^2 > 0$, we compute $\mathcal{N}_\eta = \eta S + T - u T^2$ and $\Delta_\eta = 1 - u^2$.
 Expanding and grouping powers of $u$ gives the exact algebraic identity
 \begin{equation}\label{eq:wbar-num}
-N_\eta D - N D_\eta = (1 - u^2)\eta^2 S + u(3 - u^2)\eta S + u(1 + u^2) T - 2u^2 T^2.
+\mathcal{N}_\eta \Delta - \mathcal{N} \Delta_\eta = (1 - u^2)\eta^2 S + u(3 - u^2)\eta S + u(1 + u^2) T - 2u^2 T^2.
 \end{equation}
 \emph{Case 1: $r > 2$ ($\eta > 0$).} Here $T \in (0, 1)$ and $S > 0$, so each term of the grouping
 \[
-N_\eta D - N D_\eta = (1 - u^2)\eta^2 S + u(3 - u^2)\eta S + u T\bigl((1 - u)^2 + 2u(1 - T)\bigr)
+\mathcal{N}_\eta \Delta - \mathcal{N} \Delta_\eta = (1 - u^2)\eta^2 S + u(3 - u^2)\eta S + u T\bigl((1 - u)^2 + 2u(1 - T)\bigr)
 \]
 is strictly positive. Hence $\overline{W}_u'(r) > 0$ for all $r > 2$.
 
 \emph{Case 2: $2u < r < 2$ ($\eta = -b$ with $0 < b < \frac{2u}{1+u}$).} Setting $\tau := \tanh b > 0$ so $T = -\tau$, we obtain
 \[
--(N_\eta D - N D_\eta) = \bigl[u(3 - u^2) - (1 - u^2) b\bigr] b S + u(1 + u^2)\tau + 2u^2 \tau^2.
+-(\mathcal{N}_\eta \Delta - \mathcal{N} \Delta_\eta) = \bigl[u(3 - u^2) - (1 - u^2) b\bigr] b S + u(1 + u^2)\tau + 2u^2 \tau^2.
 \]
 Since $(1 + u) b < 2u$ and $1 - u > 0$, we have $(1 - u^2) b < 2u(1 - u)$, and therefore
 \[
 u(3 - u^2) - (1 - u^2) b > u\bigl(3 - u^2 - 2(1 - u)\bigr) = u(1 + 2u - u^2) > 0.
 \]
-Thus $N_\eta D - N D_\eta < 0$, so $\overline{W}_u'(r) < 0$ on $(2u, 2)$.
+Thus $\mathcal{N}_\eta \Delta - \mathcal{N} \Delta_\eta < 0$, so $\overline{W}_u'(r) < 0$ on $(2u, 2)$.
 Both algebraic positivity steps are formally verified over $\Z$ in Lean~4 (\texttt{wbar\_deriv\_pos\_right} and \texttt{wbar\_deriv\_neg\_left}).
 Finally, since $\overline{W}_u(0^+) = 2/(1+u)^2 > 1/(1+u) = \overline{W}_u(\infty) > 0 = \overline{W}_u(2)$, the sign pattern claim follows immediately.
 \end{proof}
@@ -320,20 +322,20 @@ Define $F_c(p) := \int_0^\infty r^p \rho_u(r)(\overline{W}_u(r) - c)\,\dd r = M(
 By Lemma~\ref{lem:wbar-mono}, $h(r) := \overline{W}_u(r) - c$ has exact sign pattern $(+, -, +)$ with transitions $0 < r_1 < 2 < r_2 < \infty$.
 We claim that $F_c$ has at most two zeros in $(-1, \infty)$, counted with multiplicity.
 Suppose for contradiction that $F_c$ has at least three zeros (with multiplicity).
-Set $G_1(p) := r_1^{-p} F_c(p) = \int_0^\infty (r/r_1)^p \rho_u(r) h(r)\,\dd r$.
-By Rolle's theorem, $G_1'(p) = \int_0^\infty (r/r_1)^p \log(r/r_1)\rho_u(r) h(r)\,\dd r$ has at least two zeros (with multiplicity) in $(-1, \infty)$.
-Next set $G_2(p) := (r_1/r_2)^p G_1'(p) = \int_0^\infty (r/r_2)^p \log(r/r_1)\rho_u(r) h(r)\,\dd r$.
-Applying Rolle's theorem once more, $G_2'(p)$ must vanish at some $p_* \in (-1, \infty)$.
+Set $\widetilde{F}_1(p) := r_1^{-p} F_c(p) = \int_0^\infty (r/r_1)^p \rho_u(r) h(r)\,\dd r$.
+By Rolle's theorem, $\widetilde{F}_1'(p) = \int_0^\infty (r/r_1)^p \log(r/r_1)\rho_u(r) h(r)\,\dd r$ has at least two zeros (with multiplicity) in $(-1, \infty)$.
+Next set $\widetilde{F}_2(p) := (r_1/r_2)^p \widetilde{F}_1'(p) = \int_0^\infty (r/r_2)^p \log(r/r_1)\rho_u(r) h(r)\,\dd r$.
+Applying Rolle's theorem once more, $\widetilde{F}_2'(p)$ must vanish at some $p_* \in (-1, \infty)$.
 However,
 \[
-G_2'(p_*) = \int_0^\infty \left(\frac{r}{r_2}\right)^{p_*} \log\!\left(\frac{r}{r_1}\right)\log\!\left(\frac{r}{r_2}\right) h(r)\,\rho_u(r)\,\dd r > 0,
+\widetilde{F}_2'(p_*) = \int_0^\infty \left(\frac{r}{r_2}\right)^{p_*} \log\!\left(\frac{r}{r_1}\right)\log\!\left(\frac{r}{r_2}\right) h(r)\,\rho_u(r)\,\dd r > 0,
 \]
 because $\log(r/r_1)\log(r/r_2) h(r) > 0$ for every $r \in (0, \infty) \setminus \{r_1, r_2\}$ (formalized in Lean~4 as \texttt{variation\_diminishing\_product\_nonneg}) and $\rho_u(r) > 0$ everywhere.
 This contradiction proves that $F_c$ has at most two zeros with multiplicity.
 
 Moreover, as $p \searrow -1$, $\int_0^{r_1} r^p \rho_u(r) h(r)\,\dd r \to +\infty$ while $\int_{r_1}^\infty$ stays bounded, so $\lim_{p \searrow -1} \Psi(u, p) = \overline{W}_u(0^+) = 2/(1+u)^2$; as $p \to +\infty$, $\lim_{p \to \infty} \Psi(u, p) = \overline{W}_u(\infty) = 1/(1+u)$.
 Note also that for any $c \in [1/(1+u), 2/(1+u)^2)$, $h(r)$ has only one sign change $(+, -)$ at $r_1 \in (0, 2)$, so the same one step Rolle argument shows $F_c$ has at most one zero (with multiplicity).
-Since $\inf_{p > -1} \Psi(u, p) < \Psi(u, 2) = \frac{u}{1+u^2} < \frac{1}{1+u}$, the continuous function $p \mapsto \Psi(u, p)$ attains its global minimum at some $p_{\min}(u) \in (-1, \infty)$.
+Since $\inf_{p > -1} \Psi(u, p) \le \Psi(u, 2) = \frac{u}{1+u^2} < \frac{1}{1+u}$, the continuous function $p \mapsto \Psi(u, p)$ attains its global minimum at some $p_{\min}(u) \in (-1, \infty)$.
 If $\partial_p \Psi(u, p_1) = 0$ at any $p_1 \neq p_{\min}(u)$, or if $\Psi(u, \cdot)$ failed to be strictly decreasing on $(-1, p_{\min}(u))$ or strictly increasing on $(p_{\min}(u), \infty)$, then choosing $c$ slightly above the corresponding critical value would produce at least three zeros of $F_c$ (counting multiplicity), contradicting the bound above.
 \end{proof}
 
@@ -370,8 +372,16 @@ J(\alpha, 2) &= (\alpha^2 - 2\alpha + 2)e^\alpha - 2, & J_p(\alpha, 2) &= J(\alp
 K(\beta, 1) &= (\beta + 1)e^{-\beta}, & K_p(\beta, 1) &= K(\beta, 1)\log\beta + e^{-\beta} + E_1(\beta), \\
 K(\beta, 2) &= (\beta^2 + 2\beta + 2)e^{-\beta}, & K_p(\beta, 2) &= K(\beta, 2)\log\beta + (\beta + 3)e^{-\beta} + 2 E_1(\beta).
 \end{align*}
-Using $\partial_p I_1(u, p) = I_1(u, p)(\log a + \psi(p+1))$ with $\psi(2) = 1 - \gamma$ and $\psi(3) = \frac{3}{2} - \gamma$, together with $\log\alpha + \log a = \log(2u) = \log\beta + \log b$, we substitute $I_{j,p}(u, 1)$ and $I_{j,p}(u, 2)$ ($j = 1, 2, 3$) into $H_G(u) := (1 + u^2) N_p(u, 2) - u M_p(u, 2)$.
-Direct algebraic simplification collects all $\log b$ terms to $0$, combines the coefficients of $\gamma$, $\log(2u)$, $-\log a$, and $\EinP(\alpha)$ into the common factor $-\frac{1-u^2}{2}(1 + 2u - u^2) e^{-\alpha}$ multiplying $\gamma + \log(2u) - \log a + \EinP(\alpha) = \Ei(\alpha)$, collects $E_1(\beta)$ with coefficient $-\frac{1-u^2}{2}(1 - 2u - u^2) e^\beta$, and simplifies the remaining elementary rational terms to $u(1 - u^2)$.
+Using $\partial_p I_1(u, p) = I_1(u, p)(\log a + \psi(p+1))$ with $\psi(2) = 1 - \gamma$ and $\psi(3) = \frac{3}{2} - \gamma$, together with $\log\alpha + \log a = \log(2u) = \log\beta + \log b$, we assemble the exact closed forms (verified term by term in Appendix~\ref{app:algebra}):
+\begin{align*}
+M_p(u, 2) &= 2(1 + u^2)\log(2u) + (3 + 5u^2) - (1 + u)^3 e^{-\alpha}\Ei(\alpha) + (1 - u)^3 e^{\beta} E_1(\beta), \\
+N_p(u, 2) &= 2u \log(2u) + 4u - \frac{(1 + u)(1 + 3u)}{2} e^{-\alpha}\Ei(\alpha) - \frac{(1 - u)(1 - 3u)}{2} e^{\beta} E_1(\beta).
+\end{align*}
+In the linear combination $(1 + u^2) N_p(u, 2) - u M_p(u, 2)$, the $\log(2u)$ terms cancel identically, the rational term simplifies to $(1+u^2)(4u) - u(3+5u^2) = u(1-u^2)$, and the two exponential integral coefficients factor as
+\begin{align*}
+-\frac{1+u}{2}\bigl[(1+u^2)(1+3u) - 2u(1+u)^2\bigr] &= -\frac{1-u^2}{2}(1 + 2u - u^2), \\
+-\frac{1-u}{2}\bigl[(1+u^2)(1-3u) + 2u(1-u)^2\bigr] &= -\frac{1-u^2}{2}(1 - 2u - u^2).
+\end{align*}
 Dividing by $2(1 + u^2)^2$ yields~\eqref{eq:G-closed}.
 \end{proof}
 
@@ -405,7 +415,7 @@ Since $Q_+(0) = 0$, we obtain $Q_+(u) > 0$ for all $u \in (0, 1)$.
 On $(0, 1/5]$, we have $-\log(2u) - \gamma \ge \log(5/2) - \gamma > 1/3 > 0$ (certified in exact rational arithmetic in Certificate~C1), so the first term of~\eqref{eq:B-decomp} is strictly positive on $(0, 1/5]$.
 
 We next show $R(u) > 0$ on all of $(0, 1/2)$ by proving $R'(u) > 0$.
-Differentiating $R(u)$ and simplifying the rational terms yields $R'(u) = p_{\mathrm{rat}}(u) + p_{\log}(u)$, where
+Using $\frac{\dd}{\dd u}\EinP(\alpha) = \frac{e^\alpha - 1}{u(1+u)}$ and $\frac{\dd}{\dd u}\EinM(\beta) = \frac{1 - e^{-\beta}}{u(1-u)}$, differentiating $R(u)$ by the product rule (detailed in Appendix~\ref{app:algebra}) yields $R'(u) = p_{\mathrm{rat}}(u) + p_{\log}(u)$, where
 \begin{align*}
 p_{\mathrm{rat}}(u) &:= \frac{Q_+(u)}{u} - \frac{4u^2}{1 - u^2}, \\
 p_{\log}(u) &:= \frac{2u(1+u^2)}{(1+u)^2} e^{-\alpha}\bigl(\EinP(\alpha) - \log(1+u)\bigr) + \frac{2u(1+u^2)}{(1-u)^2} e^{\beta}\bigl(\EinM(\beta) + \log(1-u)\bigr).
@@ -442,7 +452,7 @@ Hence for any real $2 \le p < q < \infty$ and every $u \in (0, 1)$,
 \frac{\partial}{\partial u} \log \frac{\|Y_u\|_q}{\|Y_u\|_p} = \Psi(u, q) - \Psi(u, p) = \int_p^q \frac{\partial \Psi}{\partial r}(u, r)\,\dd r > 0.
 \]
 Thus $u \mapsto \|Y_u\|_q / \|Y_u\|_p$ is strictly increasing on $[0, 1]$, attaining its unique maximum at $u = 1$.
-By Eitan's reduction theorem~\cite[Theorem~3.1]{Eitan2024}, inequality~\eqref{eq:eitan-real} holds for every centered log concave random variable $X$, with equality if and only if $X \stackrel{d}{=} \pm c Y_1 / 2 = \pm c(\cE - 1)$ for some $c > 0$.
+By Eitan's reduction theorem~\cite[Section~3, Theorem~12]{Eitan2021} (see also~\cite{Eitan2024}), inequality~\eqref{eq:eitan-real} holds for every centered log concave random variable $X$, with equality if and only if $X \stackrel{d}{=} \pm c Y_1 / 2 = \pm c(\cE - 1)$ for some $c > 0$.
 For even integers $2 \le p < q$, $\E|\cE - 1|^p = \E[(\cE - 1)^p] = !p$, yielding~\eqref{eq:eitan-conj}.
 \end{proof}
 
@@ -462,7 +472,7 @@ M(u, p) = \frac{\Gamma(p+1)}{2} A(u, p) - \frac{(2u)^{p+1}}{2} E_M(u, p),
 where $A(u, p) := (1+u)^{p+1} e^{-\alpha} + (1-u)^{p+1} e^{\beta}$ is even and real analytic at $u = 0$ with $A(u, p) = 2 + (p^2 - 3p + 4) u^2 + O(u^4)$, and $E_M(u, p) := \int_0^1 t^p \bigl(e^{\frac{2u(1-t)}{1-u}} - e^{-\frac{2u(1-t)}{1+u}}\bigr)\,\dd t = O(u)$.
 Consequently, as $u \to 0^+$,
 \[
-\log \|Y_u\|_p = \log \bigl(\Gamma(p+1)^{1/p}\bigr) + \frac{p^2 - 3p + 4}{2p}\, u^2 + O\bigl(u^{p+2}\bigr).
+\log \|Y_u\|_p = \log \bigl(\Gamma(p+1)^{1/p}\bigr) + \frac{p^2 - 3p + 4}{2p}\, u^2 + O\bigl(u^{\min(p+2,\, 4)}\bigr).
 \]
 \item Setting $\varepsilon := 1 - u \in (0, 1)$, we have the singularity free identities
 \begin{equation}\label{eq:I3-singfree}
@@ -489,8 +499,8 @@ extends analytically to $p = 1$ with $\lambda(1) = \lambda(2) = 0$ and $\lambda'
 For part~(1), substitute $y = \alpha t$ in $I_2(u, p)$ and write $\int_\beta^\infty y^p e^{-y}\,\dd y = \Gamma(p+1) - \int_0^\beta y^p e^{-y}\,\dd y$ with $y = \beta t$ in $I_3(u, p)$.
 Since $a \alpha = 2u = b \beta$, the factors combine immediately into~\eqref{eq:M-u0-decomp}.
 Setting $g_p(u) := (1+u)^{p+1} e^{-2u/(1+u)}$, we compute $g_p'(u) = (1+u)^{p-1} e^{-2u/(1+u)}[(p-1) + (p+1)u]$ and $g_p''(0) = (p-1)(p-3) + (p+1) = p^2 - 3p + 4$.
-Since $A(u, p) = g_p(u) + g_p(-u)$ is even, $A(u, p) = 2 + (p^2 - 3p + 4)u^2 + O(u^4)$, while $(2u)^{p+1} E_M(u, p) = O(u^{p+2})$.
-Taking $\frac{1}{p}\log M(u, p)$ gives the expansion, and subtracting the expansions for $q$ and $p$ yields~\eqref{eq:u0-exp} via the identity (verified in Lean~4 as \texttt{hyperbolic\_curvature\_identity})
+Since $A(u, p) = g_p(u) + g_p(-u)$ is even and real analytic at $u = 0$, $A(u, p) = 2 + (p^2 - 3p + 4)u^2 + O(u^4)$, while $(2u)^{p+1} E_M(u, p) = O(u^{p+2})$.
+Taking $\frac{1}{p}\log M(u, p)$ yields remainder $O(u^{\min(p+2, 4)})$, and subtracting the expansions for $q$ and $p$ (noting $\min(q+2, 4) \ge \min(p+2, 4)$ for $p < q$) gives~\eqref{eq:u0-exp} via the identity (verified in Lean~4 as \texttt{hyperbolic\_curvature\_identity})
 \[
 \frac{q^2 - 3q + 4}{2q} - \frac{p^2 - 3p + 4}{2p} = \frac{(q - p)(p q - 4)}{2 p q}.
 \]
@@ -516,25 +526,28 @@ Finally, $\lambda'(2) = \lim_{\varepsilon \to 0^+} G(1-\varepsilon)/\varepsilon 
 \subsection{The phase curve \texorpdfstring{$q^*(p)$}{q*(p)} and the four case global reduction}
 
 Recall $\cH(u, r) = \partial_r \Phi(u, r)$.
-For any $1 \le p < q < \infty$, set $D(p, q) := (\Phi(1, q) - \Phi(1, p)) - (\Phi(0, q) - \Phi(0, p)) = \int_p^q (\cH(1, r) - \cH(0, r))\,\dd r$.
+For any $1 \le p < q < \infty$, set $\mathcal{D}(p, q) := (\Phi(1, q) - \Phi(1, p)) - (\Phi(0, q) - \Phi(0, p)) = \int_p^q (\cH(1, r) - \cH(0, r))\,\dd r$.
 
 \begin{proposition}[Endpoint monotonicity and the phase curve $q^*(p)$]\label{prop:phase-curve}
-The difference $\cH(0, r) - \cH(1, r)$ is strictly decreasing on $[1, 2]$ and strictly negative on $[2, \infty)$.
-It vanishes at a unique point $p_{\mathrm{diag}} \in (1, 2)$, certified in $[45945733/25000000,\; 183782933/100000000]$.
-Consequently, for every $p \in [1, p_{\mathrm{diag}})$ there exists a unique $q^*(p) \in (p_{\mathrm{diag}}, \infty)$ solving $D(p, q^*(p)) = 0$.
-The map $q^* : [1, p_{\mathrm{diag}}) \to (p_{\mathrm{diag}}, p_0]$ is $C^\infty$, strictly decreasing, satisfies $q^*(1) = p_0$, $q^*(p^*) = 2$, and $\lim_{p \to p_{\mathrm{diag}}^-} q^*(p) = p_{\mathrm{diag}}$, and obeys $p q^*(p) < 7/2 < 4$ for all $p \in [1, p_{\mathrm{diag}}]$.
+The difference $\cH(0, r) - \cH(1, r)$ is strictly decreasing on $[1, 2]$ and strictly negative on $[2, \infty)$, with direct certified endpoint gaps $\cH(0, 9/5) - \cH(1, 9/5) \ge 61/16384 > 3/1000$ and $\cH(1, 19/10) - \cH(0, 19/10) \ge 193/32768 > 5/1000$.
+It vanishes at a unique point $p_{\mathrm{diag}} \in (1, 2)$, certified in $[45945733/25000000,\allowbreak\; 183782933/100000000]$.
+Consequently, for every $p \in [1, p_{\mathrm{diag}})$ there exists a unique $q^*(p) \in (p_{\mathrm{diag}}, \infty)$ solving $\mathcal{D}(p, q^*(p)) = 0$.
+Extending by $q^*(p_{\mathrm{diag}}) := p_{\mathrm{diag}}$, the map $q^* : [1, p_{\mathrm{diag}}] \to [p_{\mathrm{diag}}, p_0]$ is $C^\infty$ on $[1, p_{\mathrm{diag}}]$ (including at the endpoint $p_{\mathrm{diag}}$, where $(q^*)'(p_{\mathrm{diag}}) = -1$), strictly decreasing, satisfies $q^*(1) = p_0$ and $q^*(p^*) = 2$, and obeys $p q^*(p) < 7/2 < 4$ for all $p \in [1, p_{\mathrm{diag}}]$.
 \end{proposition}
 
 \begin{proof}
 For $r \ge 2$, Theorem~\ref{thm:eitan} implies $\partial_u \cH(u, r) = \partial_r \Psi(u, r) > 0$ on $(0, 1)$, so $\cH(0, r) < \cH(1, r)$ for all $r \ge 2$.
-On $[1, 2]$, exact rational interval arithmetic (Certificate~C2, 100 uniform subintervals) certifies $\frac{\dd}{\dd r}(\cH(0, r) - \cH(1, r)) \le -4091/65536 < -1/20 < 0$ everywhere on $[1, 2]$, with sign change across $[45945733/25000000, 183782933/100000000]$.
+On $[1, 2]$, exact rational interval arithmetic (Certificate~C2, 100 uniform subintervals) certifies $\frac{\dd}{\dd r}(\cH(0, r) - \cH(1, r)) \le -4091/65536 < -1/20 < 0$ everywhere on $[1, 2]$, with sign change across the interval $[45945733/25000000,\; 183782933/100000000]$, and directly certifies at the two rational points $r = 9/5$ and $r = 19/10$ that $\cH(0, 9/5) - \cH(1, 9/5) \ge 61/16384 > 3/1000$ and $\cH(1, 19/10) - \cH(0, 19/10) \ge 193/32768 > 5/1000$.
 Thus $\cH(1, r) - \cH(0, r) < 0$ on $[1, p_{\mathrm{diag}})$ and $> 0$ on $(p_{\mathrm{diag}}, \infty)$.
 
-For fixed $p \in [1, p_{\mathrm{diag}})$, $q \mapsto D(p, q)$ decreases strictly on $[p, p_{\mathrm{diag}}]$ and increases strictly on $[p_{\mathrm{diag}}, \infty)$.
+For fixed $p \in [1, p_{\mathrm{diag}})$, $q \mapsto \mathcal{D}(p, q)$ decreases strictly on $[p, p_{\mathrm{diag}}]$ and increases strictly on $[p_{\mathrm{diag}}, \infty)$.
 As $q \to \infty$, Stirling's formula gives $\|Y_0\|_q = \Gamma(q+1)^{1/q} \sim q/e$ while $\|Y_1\|_q = 2\|\cE - 1\|_q \sim 2q/e$, so $\lim_{q \to \infty} (\Phi(1, q) - \Phi(0, q)) = \log 2$.
-Since $\Phi(1, p) - \Phi(0, p)$ decreases on $[1, p_{\mathrm{diag}}]$ from $\Phi(1, 1) - \Phi(0, 1) = \log(4/e) < \log 2$, we have $\lim_{q \to \infty} D(p, q) \ge 1 - \log 2 > 0$.
-Hence $D(p, q) = 0$ has a unique solution $q^*(p) > p_{\mathrm{diag}}$.
-By the implicit function theorem, $q^*$ is $C^\infty$ with $(q^*)'(p) = -\frac{\cH(0, p) - \cH(1, p)}{\cH(1, q^*(p)) - \cH(0, q^*(p))} < 0$.
+Since $\Phi(1, p) - \Phi(0, p)$ decreases on $[1, p_{\mathrm{diag}}]$ from $\Phi(1, 1) - \Phi(0, 1) = \log(4/e) < \log 2$, we have $\lim_{q \to \infty} \mathcal{D}(p, q) \ge 1 - \log 2 > 0$.
+Hence $\mathcal{D}(p, q) = 0$ has a unique solution $q^*(p) > p_{\mathrm{diag}}$.
+By the implicit function theorem, $q^*$ is $C^\infty$ on $[1, p_{\mathrm{diag}})$ with $(q^*)'(p) = -\frac{\cH(0, p) - \cH(1, p)}{\cH(1, q^*(p)) - \cH(0, q^*(p))} < 0$.
+At the endpoint $p_{\mathrm{diag}}$, let $\mathcal{F}(r) := \Phi(1, r) - \Phi(0, r)$; then $\mathcal{F}'(p_{\mathrm{diag}}) = 0$ and $\mathcal{F}''(p_{\mathrm{diag}}) = \cH_1'(p_{\mathrm{diag}}) - \cH_0'(p_{\mathrm{diag}}) \ge 4091/65536 > 0$.
+Therefore $\mathcal{F}(r) - \mathcal{F}(p_{\mathrm{diag}}) = (r - p_{\mathrm{diag}})^2 \mathcal{G}(r)$ where $\mathcal{G}$ is smooth and strictly positive near $p_{\mathrm{diag}}$, so the Morse coordinate $\xi(r) := (r - p_{\mathrm{diag}})\sqrt{\mathcal{G}(r)}$ is a $C^\infty$ diffeomorphism near $p_{\mathrm{diag}}$ with $\xi'(p_{\mathrm{diag}}) > 0$.
+Since $\mathcal{F}(q) = \mathcal{F}(p)$ with $p < p_{\mathrm{diag}} < q$ is equivalent to $\xi(q) = -\xi(p)$, we obtain $q^*(p) = \xi^{-1}(-\xi(p))$, which is $C^\infty$ across $p_{\mathrm{diag}}$ with $(q^*)'(p_{\mathrm{diag}}) = -1$.
 The certified endpoint brackets for $p^*$, $p_0$, and the uniform bound $p q^*(p) < 7/2$ follow from Certificates~C2 and~C4.
 \end{proof}
 
@@ -554,8 +567,8 @@ Equivalently, $\cH(u, r) < \cH(0, r)$ on $(0, 1) \times [1, p_{\mathrm{diag}}]$ 
 For $r \ge 2$, Theorem~\ref{thm:eitan} already gives $\partial_u \cH(u, r) > 0$ on $(0, 1)$, so $\cH(u, r) < \cH(1, r) = \max\{\cH(0, r), \cH(1, r)\}$.
 On $(0, 1) \times [1, 2]$, we divide $u$ into three regions certified in exact rational arithmetic (Certificate~C3):
 \begin{enumerate}
-\item \emph{Left boundary strip $u \in (0, 1/50]$.} Using the singularity free representation~\eqref{eq:M-u0-decomp} and the fundamental theorem of calculus for the odd function $A_u(u, r)/u$, Certificate~C3 (Step~3A, 45 subintervals on $[1, 19/10]$) proves $\frac{1}{u}\partial_r \Psi(u, r) \le -1079/32768 < 0$ on $(0, 1/50] \times [1, 19/10]$, yielding $\cH(u, r) < \cH(0, r)$ there. On $(0, 1/50] \times [19/10, 2]$, the same enclosure bounds $|\cH(u, r) - \cH(0, r)| \le 21/524288 < 1/1000 < 5/1000 < \cH(1, r) - \cH(0, r)$ (using C2), giving $\cH(u, r) < \cH(1, r)$.
-\item \emph{Right boundary strip $u \in [19/20, 1)$ ($\varepsilon \in (0, 1/20]$).} Using the algebraically cancelled formula~\eqref{eq:Psi-right-cancelled} with explicit second order Taylor bounds on the integrals in $D(\varepsilon, r)$ across 12 subintervals of $\varepsilon \in [0, 1/20]$, Certificate~C3 (Step~3B, 20 subintervals on $[9/5, 2]$) proves $\frac{1}{\varepsilon}\partial_r \Psi(1-\varepsilon, r) \ge 941/32768 > 0$ on $[19/20, 1) \times [9/5, 2]$, yielding $\cH(u, r) < \cH(1, r)$. On $[19/20, 1) \times [1, 9/5]$, the same enclosure gives $|\cH(1-\varepsilon, r) - \cH(1, r)| \le 41/131072 < 1/1000 < 3/1000 < \cH(0, r) - \cH(1, r)$, so $\cH(u, r) < \cH(0, r)$.
+\item \emph{Left boundary strip $u \in (0, 1/50]$.} Using the singularity free representation~\eqref{eq:M-u0-decomp} and the fundamental theorem of calculus for the odd function $A_u(u, r)/u$, Certificate~C3 (Step~3A, 45 subintervals on $[1, 19/10]$) proves $\frac{1}{u}\partial_r \Psi(u, r) \le -1079/32768 < 0$ on $(0, 1/50] \times [1, 19/10]$, yielding $\cH(u, r) < \cH(0, r)$ there. On $(0, 1/50] \times [19/10, 2]$, the same enclosure bounds $|\cH(u, r) - \cH(0, r)| \le 21/524288 < 1/1000 < 193/32768 \le \cH(1, 19/10) - \cH(0, 19/10) \le \cH(1, r) - \cH(0, r)$ (by the direct C2 point evaluation at $r = 19/10$ and monotonicity in Proposition~\ref{prop:phase-curve}), giving $\cH(u, r) < \cH(1, r)$.
+\item \emph{Right boundary strip $u \in [19/20, 1)$ ($\varepsilon \in (0, 1/20]$).} Using the algebraically cancelled formula~\eqref{eq:Psi-right-cancelled} with explicit second order Taylor bounds on the integrals in $D(\varepsilon, r)$ across 12 subintervals of $\varepsilon \in [0, 1/20]$, Certificate~C3 (Step~3B, 20 subintervals on $[9/5, 2]$) proves $\frac{1}{\varepsilon}\partial_r \Psi(1-\varepsilon, r) \ge 941/32768 > 0$ on $[19/20, 1) \times [9/5, 2]$, yielding $\cH(u, r) < \cH(1, r)$. On $[19/20, 1) \times [1, 9/5]$, the same enclosure gives $|\cH(1-\varepsilon, r) - \cH(1, r)| \le 41/131072 < 1/1000 < 61/16384 \le \cH(0, 9/5) - \cH(1, 9/5) \le \cH(0, r) - \cH(1, r)$ (by the direct C2 point evaluation at $r = 9/5$ and monotonicity), so $\cH(u, r) < \cH(0, r)$.
 \item \emph{Compact interior $[1/50, 19/20] \times [1, 2]$.} Adaptive first order mean value form subdivision using pure exact dyadic rational interval arithmetic with zero cancellation panel and asymptotic enclosures for $I_3$ and $N_3$ (Certificate~C3, Step~3C, 5873 boxes, max depth 17) certifies $\max\{\cH(0, r), \cH(1, r)\} - \cH(u, r) > 0$ on every box. \qedhere
 \end{enumerate}
 \end{proof}
@@ -578,7 +591,7 @@ Certificate~C4 verifies~\eqref{eq:P2} across four exhaustive regimes (after firs
 &\qquad = \int_p^{q^*(p)} \Bigl((1 - \theta(u))\cH(0, r) + \theta(u)\cH(1, r) - \cH(u, r)\Bigr)\,\dd r.
 \end{align*}
 Step~4C certifies $q^*(44/25) \le 62827/32768 < 48/25$ and verifies via adaptive mean value form subdivision (4522 boxes, max depth 15) that the integrand is pointwise strictly positive on $[1/50, 19/20] \times [44/25, 62827/32768]$ using $\theta = 0$ on $[1/50, 1/5]$, $\theta = 1/4$ on $[1/5, 7/20]$, $\theta = 1/2$ on $[7/20, 11/20]$, $\theta = 3/4$ on $[11/20, 3/4]$, and $\theta = 1$ on $[3/4, 19/20]$.
-\item \emph{Main curve $p \in [1, 44/25]$ and $u \in [1/50, u_{\mathrm{end}}(p)]$.} Covering the graph of $q^*$ on $[1, 44/25]$ by certified brackets $[p_1, p_2] \times [q_1, q_2]$ verified via $D(p_2, q_1) < 0 < D(p_1, q_2)$ (with $u_{\mathrm{end}} = 7/8$ on $[1, 42/25]$ and $u_{\mathrm{end}} = 11/12$ on $[42/25, 44/25]$), Step~4D certifies via adaptive $\theta$ matched first order mean value form subdivision (16294 boxes, max depth 13; $\theta = 0$ on $[1/50, 1/4]$, $\theta = 1/2$ on $[1/4, 3/4]$, $\theta = 1$ on $[3/4, u_{\mathrm{end}}]$) that
+\item \emph{Main curve $p \in [1, 44/25]$ and $u \in [1/50, u_{\mathrm{end}}(p)]$.} Covering the graph of $q^*$ on $[1, 44/25]$ by certified brackets $[p_1, p_2] \times [q_1, q_2]$ verified via $\mathcal{D}(p_2, q_1) < 0 < \mathcal{D}(p_1, q_2)$ (with $u_{\mathrm{end}} = 7/8$ on $[1, 42/25]$ and $u_{\mathrm{end}} = 11/12$ on $[42/25, 44/25]$), Step~4D certifies via adaptive $\theta$ matched first order mean value form subdivision (16294 boxes, max depth 13; $\theta = 0$ on $[1/50, 1/4]$, $\theta = 1/2$ on $[1/4, 3/4]$, $\theta = 1$ on $[3/4, u_{\mathrm{end}}]$) that
 \[
 \Bigl((1 - \theta)(\Phi(0, q) - \Phi(0, p)) + \theta(\Phi(1, q) - \Phi(1, p))\Bigr) - (\Phi(u, q) - \Phi(u, p)) > 0
 \]
@@ -616,7 +629,7 @@ Every analytic bound, rational certificate, numerical constant, and algebraic id
 \item \emph{Zero float exact rational certificates} (\texttt{verify/verify\_zero\_float.py}): pure Python exact dyadic rational interval arithmetic in $\mathbb{Z}[1/2] \subset \mathbb{Q}$ backed by \texttt{fractions.Fraction} and outward rounded integer bit shifts, with mandatory geometric tail guards ($|y| < 1$) and self checking AST audit verifying \texttt{(float\_lits, float\_calls, float\_imports) = (0, 0, 0)}. All special functions ($\exp$, $\log$, $\log\Gamma$, $\psi$, $\psi'$, $\Ei$, $E_1$, incomplete Gamma) are enclosed from first principles via Taylor, Stieltjes Stirling, Kummer, zero cancellation panel quadrature, and asymptotic series.
 \item \emph{50 digit high precision cross check} (\texttt{verify/hp\_check.py}): independent 65 working digit \texttt{mpmath} script confirming all four theorems, the closed form identity~\eqref{eq:G-closed} to relative error $< 10^{-30}$, subfactorial values, endpoint curvatures, and 50 digit values of $p_{\mathrm{diag}}$, $p^*$, $p_0$, and $\lambda'(2)$ (\texttt{HP\_ALL\_PASS}).
 \item \emph{Adversarial test suite} (\texttt{verify/test\_suite.py}): 14 tests under \texttt{pytest -W error}, including 6 adversarial negative controls demonstrating non monotonicity below $p = 2$, phase switching across $p^*$, local stability sign reversal across the hyperbola $pq = 4$, failure of Eitan's bound for non log concave centered variables, failure of the one sided bound in the Laplace phase, and genuine non monotonicity of $\overline{W}_u(r)$.
-\item \emph{Pure \texttt{Init} Lean 4.36.0 formalization} (file \texttt{lean/\allowbreak EitanReverseHolder.lean}): 14 machine checked theorems built under the strict flag \texttt{-DwarningAsError=true} with zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (all theorem axioms lie in $\{\texttt{propext}, \texttt{Quot.sound}\}$), formalizing Lemma~\ref{lem:wbar-mono}, the polynomial identity $P_7(u)$, the $5/12$ cutoff, the hyperbolic identity~\eqref{eq:u0-exp}, the sign pattern core of Lemma~\ref{lem:rolle-vd}, exact subfactorials, and the four case master integral splitting reduction of Theorem~\ref{thm:full-diagram}.
+\item \emph{Pure \texttt{Init} Lean 4.36.0 formalization} (file \texttt{lean/\allowbreak EitanReverseHolder.lean}): 14 machine checked theorems built under the strict flag \texttt{-DwarningAsError=true} with zero Mathlib, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} (all theorem axioms lie in $\{\texttt{propext}, \texttt{Quot.sound}\}$), formalizing the exact algebraic positivity cores of Lemma~\ref{lem:wbar-mono}, the polynomial identity $P_7(u)$, the $5/12$ cutoff, the hyperbolic identity~\eqref{eq:u0-exp}, the sign pattern core of Lemma~\ref{lem:rolle-vd}, exact subfactorials, and the abstract four case master integral splitting reduction of Theorem~\ref{thm:full-diagram} (the analytic inequalities and interval certificates reside in the prose proof and Layer~1).
 \item \emph{Continuous integration}: all four computational and formal layers execute automatically on every push via GitHub Actions.
 \end{enumerate}
 
@@ -640,6 +653,96 @@ Lean 4.36.0 & Pure \texttt{Init}, \texttt{-DwarningAsError=true} & 14 thms, $\su
 \bottomrule
 \end{tabular}
 \end{table}
+
+\appendix
+
+\section{Explicit Algebraic Derivations for \texorpdfstring{Propositions~\ref{prop:G-closed} and~\ref{prop:B-pos}}{Propositions 3.2 and 3.3}}\label{app:algebra}
+
+\subsection{Assembly of \texorpdfstring{$M_p(u, 2)$ and $N_p(u, 2)$}{Mp(u, 2) and Np(u, 2)}}
+Recall $a = 1 + u$, $b = 1 - u$, $\alpha = 2u/a$, $\beta = 2u/b$, so $a\alpha = 2u = b\beta$, $\log\alpha + \log a = \log(2u) = \log\beta + \log b$, and $a + b = 2$.
+Differentiating~\eqref{eq:M-pieces} at $p \in \{1, 2\}$ and substituting the integration by parts identities for $J_p(\alpha, p)$ and $K_p(\beta, p)$ gives the six exact derivative pieces:
+\begin{align*}
+I_{1,p}(u, 1) &= \frac{a^2}{2} e^{-\alpha}(\log a + 1 - \gamma), \\
+I_{1,p}(u, 2) &= a^3 e^{-\alpha}\Bigl(\log a + \frac{3}{2} - \gamma\Bigr), \\
+I_{2,p}(u, 1) &= \frac{a^2}{2} e^{-\alpha}\bigl(J(\alpha, 1)\log(2u) - (e^\alpha - 1) + \EinP(\alpha)\bigr), \\
+I_{2,p}(u, 2) &= \frac{a^3}{2} e^{-\alpha}\bigl(J(\alpha, 2)\log(2u) - (\alpha - 3)e^\alpha - 3 - 2\EinP(\alpha)\bigr), \\
+I_{3,p}(u, 1) &= \frac{b^2}{2} e^{\beta}\bigl(K(\beta, 1)\log(2u) + e^{-\beta} + E_1(\beta)\bigr), \\
+I_{3,p}(u, 2) &= \frac{b^3}{2} e^{\beta}\bigl(K(\beta, 2)\log(2u) + (\beta + 3)e^{-\beta} + 2 E_1(\beta)\bigr).
+\end{align*}
+Since $\log b$ cancels identically inside $\log b + \log\beta = \log(2u)$, every $\log b$ coefficient vanishes identically in both $M_p(u, 2)$ and $N_p(u, 2)$.
+For $M_p(u, 2) = I_{1,p}(u, 2) + I_{2,p}(u, 2) + I_{3,p}(u, 2)$, note that
+\[
+\frac{a^3}{2} e^{-\alpha} J(\alpha, 2) + \frac{b^3}{2} e^{\beta} K(\beta, 2)
+= \frac{a^3}{2}(\alpha^2 - 2\alpha + 2) - a^3 e^{-\alpha} + \frac{b^3}{2}(\beta^2 + 2\beta + 2)
+= 2(1 + u^2) - a^3 e^{-\alpha},
+\]
+so combining with $I_{1,p}(u, 2)$ collects all $\gamma$, $\log a$, $\log(2u)$ (the $-a^3 e^{-\alpha}$ part), and $\EinP(\alpha)$ terms into $-a^3 e^{-\alpha}(\gamma + \log(2u) - \log a + \EinP(\alpha)) = -a^3 e^{-\alpha}\Ei(\alpha)$, while the remaining elementary terms sum to
+\[
+\frac{a^3}{2}(3 - \alpha) + \frac{b^3}{2}(3 + \beta)
+= \frac{3}{2}(a^3 + b^3) - u(a^2 - b^2) = 3(1 + 3u^2) - 4u^2 = 3 + 5u^2.
+\]
+Hence $M_p(u, 2) = 2(1+u^2)\log(2u) + (3 + 5u^2) - a^3 e^{-\alpha}\Ei(\alpha) + b^3 e^\beta E_1(\beta)$.
+
+Similarly, substituting the six pieces into $N_p(u, 2) = \frac{I_{1,p}(2) + I_{2,p}(2)}{a} + \frac{b}{a}(I_{2,p}(1) - I_{1,p}(1)) + \frac{-I_{3,p}(2) + a I_{3,p}(1)}{b}$ gives:
+\begin{itemize}
+\item $\log(2u)$ coefficient (non exponential part): $\frac{a^2}{2}(\alpha^2 - 2\alpha + 2) + \frac{a b}{2}(\alpha - 1) - \frac{b^2}{2}(\beta^2 + 2\beta + 2) + \frac{a b}{2}(\beta + 1) = 2u$;
+\item $e^{-\alpha}\Ei(\alpha)$ coefficient: $-a^2 + \frac{a b}{2} - a b = -a^2 - \frac{a b}{2} = -\frac{a(2a + b)}{2} = -\frac{(1+u)(1+3u)}{2}$ (checking $\gamma$, $-\log a$, $\log(2u)$, and $\EinP(\alpha)$ identically);
+\item $e^\beta E_1(\beta)$ coefficient: $-b^2 + \frac{a b}{2} = -\frac{b(2b - a)}{2} = -\frac{(1-u)(1-3u)}{2}$;
+\item rational remainder: $\frac{a^2}{2}(3 - \alpha) - \frac{a b}{2} - \frac{b^2}{2}(3 + \beta) + \frac{a b}{2} = \frac{3}{2}(a^2 - b^2) - u(a + b) = 6u - 2u = 4u$.
+\end{itemize}
+This yields $N_p(u, 2) = 2u\log(2u) + 4u - \frac{(1+u)(1+3u)}{2}e^{-\alpha}\Ei(\alpha) - \frac{(1-u)(1-3u)}{2}e^\beta E_1(\beta)$, and substituting both formulas into $(1+u^2)N_p(u, 2) - u M_p(u, 2)$ immediately gives~\eqref{eq:G-closed}.
+
+\subsection{Explicit differentiation of \texorpdfstring{$R(u)$}{R(u)}}
+Let $c_+(u) := 1 + 2u - u^2$ and $c_-(u) := 1 - 2u - u^2$, so $Q_+(u) = c_+ e^{-\alpha} - c_- e^\beta$ and $R(u) = 2u + c_+ e^{-\alpha}(\log a - \EinP(\alpha)) - c_- e^\beta(\log b + \EinM(\beta))$.
+Because $\frac{\dd\alpha}{\dd u} = \frac{2}{a^2}$ and $\frac{\dd\beta}{\dd u} = \frac{2}{b^2}$, we have $\frac{\dd}{\dd u}\EinP(\alpha) = \frac{e^\alpha - 1}{\alpha}\frac{2}{a^2} = \frac{e^\alpha - 1}{u a}$ and $\frac{\dd}{\dd u}\EinM(\beta) = \frac{1 - e^{-\beta}}{\beta}\frac{2}{b^2} = \frac{1 - e^{-\beta}}{u b}$.
+Differentiating $R(u)$ by the product rule, the derivatives of $c_+ e^{-\alpha}$ and $c_- e^\beta$ produce $p_{\log}(u)$ verbatim, while the remaining terms equal
+\begin{align*}
+&2 + c_+ e^{-\alpha}\!\left(\frac{1}{a} - \frac{e^\alpha - 1}{u a}\right) - c_- e^\beta\!\left(-\frac{1}{b} + \frac{1 - e^{-\beta}}{u b}\right) \\
+&\qquad = 2 + c_+ e^{-\alpha}\!\left(\frac{1}{u} - \frac{e^\alpha}{u a}\right) - c_- e^\beta\!\left(\frac{1}{u} - \frac{e^{-\beta}}{u b}\right) \\
+&\qquad = \frac{c_+ e^{-\alpha} - c_- e^\beta}{u} + 2 - \frac{1 + 2u - u^2}{u(1+u)} + \frac{1 - 2u - u^2}{u(1-u)}
+= \frac{Q_+(u)}{u} - \frac{4u^2}{1 - u^2} = p_{\mathrm{rat}}(u).
+\end{align*}
+
+\section{Exact Rational Interval Enclosures and Certificate Algorithms}\label{app:certs}
+
+All four certificates in \texttt{verify/verify\_zero\_float.py} execute exclusively over exact dyadic rational intervals $[\underline{m} \cdot 2^{-B}, \overline{m} \cdot 2^{-B}] \subset \mathbb{Z}[1/2] \subset \mathbb{Q}$ with $B = 80$ (approximately 24 decimal digits of precision), backed by Python \texttt{int} and \texttt{fractions.Fraction} with exact outward integer floor and ceiling shifts ($\underline{m} \gg B$ and $-((-\overline{m}) \gg B)$).
+An internal AST self audit verifies zero floating point literals, zero \texttt{float} calls, and zero floating point module imports.
+
+\subsection{Special function and integral enclosures}
+Every transcendental and special function is enclosed from first principles with explicit, mandatory geometric tail ratio assertions ($|y| < 1$):
+\begin{enumerate}
+\item \emph{Elementary functions:} $\exp(x)$ uses binary halving to $|y| \le 1/4$ with 17 Taylor terms (tail ratio $\le 1/76$); $\log(x)$ reduces to $m \in [2/3, 4/3]$ and evaluates $2\operatorname{artanh}((m-1)/(m+1))$ to 17 odd terms ($z^2 < 1/24$); $\pi$ uses Machin's formula; $\gamma = -\psi(1)$.
+\item \emph{Gamma and polygamma functions:} $\log\Gamma(z)$, $\psi(z)$, and $\psi'(z)$ use the recurrence shift $z \mapsto z + 10$ followed by the alternating Stieltjes Stirling asymptotic series through $B_{16}$, whose exact remainder has the sign of and magnitude strictly bounded by the $B_{18}$ term.
+\item \emph{Exponential integrals and incomplete Gamma pieces:} $\Ei(\alpha)$ and $E_1(\beta)$ use power series with geometric tail bounds on $(0, 1]$ and alternating continued/asymptotic enclosures where needed. For $I_2(u, q)$, the power series $S_m(\alpha, q) = \sum_{k \ge 0} \alpha^k / (k!(q+1+k)^m)$ ($m \in \{1, 2, 3\}$) is strictly increasing in $\alpha$ and strictly decreasing in $q$, enabling exact endpoint evaluation with 15 to 20 terms. For $I_3(u, q)$ and $N_3(u, p) := (-I_3(u, p) + a I_3(u, p-1))/b$, three zero cancellation branches cover $(0, 1)$:
+\begin{itemize}
+\item For $\beta < 2$ ($u < 1/2$), Kummer's convergent series $\sum_{k \ge 0} \beta^k / (q+1)_{k+1}$ (with exact $q$ derivatives and geometric tail ratio $\beta/(q+1+N) < 1$) incurs no cancellation since $e^\beta < e^2 < 8$.
+\item For $\beta \in [2, 6)$ ($u \in [1/2, 3/4)$) on boxes of positive width, $I_3$, $N_3$, and their $q$ derivatives are enclosed via the strictly positive integral identities
+\[
+I_3(u, q) = \frac{1-u}{2}\int_0^\infty w(u, v)^q e^{-v}\,\dd v, \qquad N_3(u, p) = \frac{1-u}{2}\int_0^\infty w(u, v)^{p-1}(1-v) e^{-v}\,\dd v,
+\]
+where $w(u, v) := 2u + (1-u)v$, partitioned across 16 panels on $[0, 19]$ including the sign change node $v = 1$ (with precomputed exact weights $\int_{v_j}^{v_{j+1}} e^{-v}\,\dd v = e^{-v_j} - e^{-v_{j+1}}$ and $\int_{v_j}^{v_{j+1}} (1-v)e^{-v}\,\dd v = v_{j+1}e^{-v_{j+1}} - v_j e^{-v_j}$) and closed form tail bounds $T_k(19) := e^{-19}\sum_{j=0}^k \frac{k!}{(k-j)!} 21^{k-j}$ on $[19, \infty)$ using $2 \le w(u, v) \le v + 2$ and $\log w < w/2$.
+\item For $\beta \ge 6$ ($u \ge 3/4$) and $q \in [0, 3]$, Taylor expansion of $(1 + v/\beta)^q$ to order $K = 8$ gives exact closed form terms in $\beta^{-k}$ plus explicit Lagrange remainders bounded by $\beta^{-8}$ times the supremum of the eighth derivative.
+\end{itemize}
+\end{enumerate}
+
+\subsection{Boundary strip and mean value form enclosures}
+Near $u = 0$, decomposing $M(u, r)/\Gamma(r+1) = \frac{1}{2}A(u, r) + \Delta M(u, r)$ bounds $\frac{1}{u}\partial_r \Psi(u, r)$ via the exact even polynomial $Q(u, r) = (r - 3/2)^2 + 7/4 + (2(r-1/2)^2 - 1/2)u + (r^2+r)u^2$ plus explicit $O((2u)^r |\log(2u)|)$ remainder bounds for $\Delta M$.
+Near $\varepsilon = 1 - u = 0$, the two integrals $L_0(\varepsilon, r) := \int_0^\infty (2 + \varepsilon(v-2))^r e^{-v}\,\dd v$ and $L_1(\varepsilon, r) := \int_0^\infty (2 + \varepsilon(v-2))^{r-1}(1-v)e^{-v}\,\dd v$ satisfy
+\begin{align*}
+L_0(\varepsilon, r) &= 2^r - r 2^{r-1}\varepsilon + r(r-1)2^{r-2}\varepsilon^2 + R_{L_0, 3}, \qquad |R_{L_0, 3}| \le \frac{2}{3}\max|r(r-1)(r-2)|\,\varepsilon^3, \\
+L_1(\varepsilon, r) &= -(r-1)2^{r-2}\varepsilon + R_{L_1, 3}, \qquad |R_{L_1, 3}| \le \frac{5}{12}\,\varepsilon^3,
+\end{align*}
+for all $r \in [1, 3]$ and $\varepsilon \in [0, 1/5]$, since $\int_0^\infty (v-2)^2(1-v)e^{-v}\,\dd v = 4 - 8 + 10 - 6 = 0$, $(2 + \xi(v-2))^{r-3} \le 1$, $\int_0^\infty |v-2|^3 e^{-v}\,\dd v = 2 + 12e^{-2} < 4$, $|s(s-1)(s-2)| \le 2/5$ for $s \in [0, 2]$, $(2(1-\varepsilon))^{s-3} \le 5/8$, and $\int_0^\infty |v-2|^3 |1-v| e^{-v}\,\dd v < 10$.
+Finally, on every compact box $U \times R$ in C3 and C4C, the first order mean value form encloses
+\[
+\cH(j, r) - \cH(u, r) \in \bigl(\cH(j, r_m) - \cH(u_m, r_m)\bigr) - \cH_u(U, R)(U - u_m) + \bigl(\cH_j'(R) - \cH_r(U, R)\bigr)(R - r_m)
+\]
+($j \in \{0, 1\}$), and on every box $U \times P \times Q$ in C4D the $\theta$ matched mean value form encloses
+\begin{align*}
+G_\theta(u, p, q) &\in G_\theta(u_m, p_m, q_m) - \bigl(\Psi(U, Q) - \Psi(U, P)\bigr)\Delta u \\
+&\qquad - \bigl(\cH_\theta(P) - \cH(U, P)\bigr)\Delta p + \bigl(\cH_\theta(Q) - \cH(U, Q)\bigr)\Delta q,
+\end{align*}
+where $\cH_\theta := (1-\theta)\cH_0 + \theta\cH_1$, cancelling first order endpoint slope variation across every box.
 
 \begin{thebibliography}{99}
 
