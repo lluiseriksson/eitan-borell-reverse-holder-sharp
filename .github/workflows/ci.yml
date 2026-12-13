@@ -34,5 +34,15 @@ jobs:
       - name: Layer 4 - Build Init-only Lean 4.36.0 formalization (-DwarningAsError=true)
         working-directory: lean
         run: |
-          lake build
-          ! grep -rnE "\bsorry\b|\badmit\b|\bnative_decide\b" EitanReverseHolder.lean
+          lake build 2>&1 | tee build.log
+          python3 -c '
+          import re
+          src = open("EitanReverseHolder.lean").read()
+          assert not re.search(r"\b(sorry|admit|native_decide)\b", src), "Forbidden tactic/axiom found"
+          log = open("build.log").read()
+          ax_lines = [l for l in log.splitlines() if "depends on axioms:" in l or "does not depend on any axioms" in l]
+          assert len(ax_lines) == 14, f"Expected 14 axiom audit lines, got {len(ax_lines)}"
+          for l in ax_lines:
+              assert "Classical.choice" not in l and "sorryAx" not in l, f"Disallowed axiom: {l}"
+          print("LEAN_AXIOM_AUDIT_PASS:", len(ax_lines), "theorems")
+          '

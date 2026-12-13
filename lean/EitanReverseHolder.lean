@@ -1,6 +1,6 @@
 /-
   EitanReverseHolder.lean
-  Pure Init-only Lean 4.36.0 formalization (zero Mathlib, zero sorry/admit,
+  Pure Init-only Lean 4.36.0 formalization (zero Mathlib, no unproven axioms,
   zero Classical.choice, -DwarningAsError=true, axioms <= {propext, Quot.sound})
   of the algebraic, sign-pattern, and phase-diagram reduction theorems underlying
   the complete resolution of:
